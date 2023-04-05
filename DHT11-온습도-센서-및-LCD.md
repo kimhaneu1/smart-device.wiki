@@ -23,7 +23,7 @@ LCD는 Liquid Crystal Display의 약자로 액정 표시장치를 의미한다. 
 
 2. 라이브러리 설치
 
-<img src="https://user-images.githubusercontent.com/109423895/229981362-9e314c1c-c622-41c1-a124-b635cfc28e46.jpg" width="600">
+<img src="https://user-images.githubusercontent.com/109423895/229981362-9e314c1c-c622-41c1-a124-b635cfc28e46.jpg" width="400">
 
 3.코드
 ```
@@ -71,7 +71,7 @@ void loop(){
 
 2.라이브러리 설치
 
-<img src="https://user-images.githubusercontent.com/109423895/229983633-196f0b4c-db50-4890-9b41-bb12eb7a42e7.jpg" width="600">
+<img src="https://user-images.githubusercontent.com/109423895/229983633-196f0b4c-db50-4890-9b41-bb12eb7a42e7.jpg" width="400">
 
 3.코드
 ```
