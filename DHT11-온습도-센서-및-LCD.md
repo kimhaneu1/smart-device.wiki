@@ -25,7 +25,7 @@ LCD는 Liquid Crystal Display의 약자로 액정 표시장치를 의미한다. 
 
 <img src="https://user-images.githubusercontent.com/109423895/229981362-9e314c1c-c622-41c1-a124-b635cfc28e46.jpg" width="400">
 
-### 3.코드
+### 3.코드 및 설명
 ```
 #include "DHT.h" // DHT.h 헤더파일 include
 #define DHTPIN 13 //  데이터 핀 번호 13번으로 정의
@@ -76,7 +76,7 @@ void loop(){
 
 <img src="https://user-images.githubusercontent.com/109423895/229983633-196f0b4c-db50-4890-9b41-bb12eb7a42e7.jpg" width="400">
 
-### 3.코드
+### 3.코드 및 설명
 ```
 #include <LiquidCrystal_I2C.h> // LiquidCrystal_I2C 라이브러리를 include
 
@@ -107,7 +107,7 @@ https://user-images.githubusercontent.com/109423895/229984199-fcf5d99f-faa7-4bd7
 
 ***
 
-### 3-2.온습도 코드
+### 3-2.코드 및 설명
 ```
 #include "DHT.h" // DHT.h 헤더파일 include
 #define DHTPIN 13 //  데이터 핀 번호 13번으로 정의
