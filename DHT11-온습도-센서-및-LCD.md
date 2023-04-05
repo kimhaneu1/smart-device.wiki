@@ -106,29 +106,29 @@ https://user-images.githubusercontent.com/109423895/229984199-fcf5d99f-faa7-4bd7
 
 3-2.온습도 코드
 ```
-#include "DHT.h"
-#define DHTPIN 13
-#define DHTTYPE DHT11
+#include "DHT.h" // DHT.h 헤더파일 include
+#define DHTPIN 13 //  데이터 핀 번호 13번으로 정의
+#define DHTTYPE DHT11 // 센서 종류 정의
 DHT dht(DHTPIN, DHTTYPE);
 
-#include <LiquidCrystal_I2C.h>
-#include <Wire.h>
+#include <LiquidCrystal_I2C.h> // LiquidCrystal_I2C 라이브러리를 include
+#include <Wire.h> // Wire.h 라이브러리를 include
 unsigned long delayTime;
 
-int lcdColumns = 16;
+int lcdColumns = 16; // 16x2 LCD 모듈을 사용하기 때문에 16,2로 설정
 int lcdRows = 2;
-LiquidCrystal_I2C lcd(0x27, lcdColumns, lcdRows);
+LiquidCrystal_I2C lcd(0x27, lcdColumns, lcdRows); // 인자 (I2C주소(0x27 or 0x3F), 컬럼, 로우)
 
 void setup(){
-  Serial.begin(115200);
-  lcd.init();
-  lcd.backlight();
+  Serial.begin(9600);
+  lcd.init(); 
+  lcd.backlight(); // 백라이트 켜기
   dht.begin();
 }
 
 void loop(){
   delay(1000);
-  printValues();
+  printValues(); // 온습도값을 읽어와 lcd.print()로 LCD화면에 출력
 }
 
 void printValues(){
