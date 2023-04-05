@@ -107,7 +107,7 @@ https://user-images.githubusercontent.com/109423895/229984199-fcf5d99f-faa7-4bd7
 
 ***
 
-### 3-2.코드 및 설명
+### 3-2.온습도 코드 및 설명
 ```
 #include "DHT.h" // DHT.h 헤더파일 include
 #define DHTPIN 13 //  데이터 핀 번호 13번으로 정의
