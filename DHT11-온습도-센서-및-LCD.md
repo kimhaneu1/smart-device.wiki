@@ -17,15 +17,15 @@ LCD는 Liquid Crystal Display의 약자로 액정 표시장치를 의미한다. 
 
 ## DHT11
 
-1. 배선(아래 사진과 같이 연결)
+### 1. 배선(아래 사진과 같이 연결)
 
 <img src="https://user-images.githubusercontent.com/109423895/229980163-9eb8e57f-2d50-4ffa-a71a-ce4959171166.jpg" width="600">
 
-2. 라이브러리 설치
+### 2. 라이브러리 설치
 
 <img src="https://user-images.githubusercontent.com/109423895/229981362-9e314c1c-c622-41c1-a124-b635cfc28e46.jpg" width="400">
 
-3.코드
+### 3.코드
 ```
 #include "DHT.h" // DHT.h 헤더파일 include
 #define DHTPIN 13 //  데이터 핀 번호 13번으로 정의
@@ -48,11 +48,14 @@ void loop(){
 }
 ```
 ## 결과
-시리얼 모니터
+### 시리얼 모니터
 
 <img src="https://user-images.githubusercontent.com/109423895/229982001-7a76e2ef-abe5-4af6-be35-755730815640.jpg" width="600">
 
-<br>시리얼 플로터<br><br>
+<br>
+
+### 시리얼 플로터<br><br>
+
 습도(void loop함수에서 Serial.print(dht.readHumidity());빼고 주석처리)
 
 <img src="https://user-images.githubusercontent.com/109423895/229982060-f49293b3-2830-490c-9523-2b1054c814dc.jpg" width="600">
@@ -63,17 +66,17 @@ void loop(){
 <img src="https://user-images.githubusercontent.com/109423895/229982037-7c424728-f690-4fcd-b1c4-4e637584007b.jpg" width="600">
 
 
-## lcd
+## LCD
 
-1. 배선(아래 사진과 같이 연결)
+### 1. 배선(아래 사진과 같이 연결)
 
 <img src="https://user-images.githubusercontent.com/109423895/229983210-0a8565b4-0aa2-4edf-9e38-9e94ae4ef163.jpg" width="600">
 
-2.라이브러리 설치
+### 2.라이브러리 설치
 
 <img src="https://user-images.githubusercontent.com/109423895/229983633-196f0b4c-db50-4890-9b41-bb12eb7a42e7.jpg" width="400">
 
-3.코드
+### 3.코드
 ```
 #include <LiquidCrystal_I2C.h> // LiquidCrystal_I2C 라이브러리를 include
 
@@ -98,13 +101,13 @@ void loop(){
   lcd.clear(); // 삭제
 }
 ```
-4.결과
+### 4.결과
 
 https://user-images.githubusercontent.com/109423895/229984199-fcf5d99f-faa7-4bd7-b9a2-98d721fc70af.mp4
 
 ***
 
-3-2.온습도 코드
+### 3-2.온습도 코드
 ```
 #include "DHT.h" // DHT.h 헤더파일 include
 #define DHTPIN 13 //  데이터 핀 번호 13번으로 정의
@@ -144,7 +147,7 @@ void printValues(){
   lcd.clear();
 }
 ```
-4-2.결과
+### 4-2.결과
 
 https://user-images.githubusercontent.com/109423895/229984355-cbafaf4f-2f6d-448f-abee-07bbaf498f1e.mp4
 
