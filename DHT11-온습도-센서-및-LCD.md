@@ -15,7 +15,7 @@ GND 핀: 접지 핀, GND 핀에 연결
 
 LCD는 Liquid Crystal Display의 약자로 액정 표시장치를 의미한다. 뒷면에 빛을 내는 백라이트를 배치하고 앞면에 액정을 두어 전기신호에 따라 빛을 통과시켜 문자나 숫자등을 표시한다.
 
-## DHT11
+## DHT11로 온습도 측정하기(시리얼 모니터, 시리얼 플로터)
 
 ### 1. 배선(아래 사진과 같이 연결)
 
@@ -66,7 +66,7 @@ void loop(){
 <img src="https://user-images.githubusercontent.com/109423895/229982037-7c424728-f690-4fcd-b1c4-4e637584007b.jpg" width="600">
 
 
-## LCD
+## LCD로 "Hello, World!", 온습도 출력하기
 
 ### 1. 배선(아래 사진과 같이 연결)
 
