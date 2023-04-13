@@ -1,4 +1,3 @@
-## DHT11 온습도 센서 및 LCD 액정 표시장치
 ### DHT11
 
 <img src="https://user-images.githubusercontent.com/109423895/229986475-fb963920-a39c-4317-b287-600f6c0c251d.jpg" width="400">
