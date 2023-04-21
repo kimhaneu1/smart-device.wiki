@@ -47,7 +47,7 @@ https://nodejs.org/ko/download
 
 <img src="https://user-images.githubusercontent.com/109423895/233640677-ffb25c4a-cf21-43f9-905b-41445c7b9a46.jpg" width="600">
 
-* 메뉴의 팔렛트 관리에 들어가 dashboard를 검색해주면 된다.
+* 메뉴의 팔렛트 관리에 들어가 node-red-dashboard를 검색하여 설치합니다.
 
 
 
