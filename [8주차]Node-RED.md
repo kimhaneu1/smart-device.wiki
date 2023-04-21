@@ -45,11 +45,13 @@ https://nodejs.org/ko/download
 
 ## Node-RED 대시보드
 
-<img src="https://user-images.githubusercontent.com/109423895/233640677-ffb25c4a-cf21-43f9-905b-41445c7b9a46.jpg" width="600">
+<img src="https://user-images.githubusercontent.com/109423895/233650205-db808792-ec6c-4772-b4ef-b1d21dc31e96.jpg" width="600">
 
 * 메뉴의 팔렛트 관리에 들어가 node-red-dashboard를 검색하여 설치합니다.
 
+<img src="https://user-images.githubusercontent.com/109423895/233655505-29159b5a-1681-42df-b60b-40e729722009.jpg" width="300">
 
+* 팔레트에서 "Dashboard" 카테고리를 선택하고, 사용하려는 UI 노드를 드래그하여 편집창으로 끌어옵니다.
 
 ## 후기
 
