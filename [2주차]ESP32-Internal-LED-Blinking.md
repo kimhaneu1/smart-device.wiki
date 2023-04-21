@@ -74,3 +74,14 @@ An error occurred while uploading the sketch
 
 https://user-images.githubusercontent.com/109423895/224264868-0d27055f-ae27-4c74-acb6-9c5671729675.mp4
 
+## 후기
+
+
+* Arduino IDE는 사용하기 쉽고 직관적인 UI를 제공하며, ESP32 모듈을 추가하기 위한 Additional boards manager URLs 입력 및 Boards Manager에서의 ESP32 검색 후 Install 과정을 거치면 쉽게 연결할 수 있습니다.
+
+* ESP32 내부 LED 점등 코드는 digitalWrite(), delay() 함수를 사용하여 LED를 켜고 끄는 작업을 반복하는 코드입니다. 이러한 코드를 작성하면서 디지털 출력을 제어하는 방법에 대해 배울 수 있었습니다.
+
+* 컴파일 후 발생한 에러를 해결하기 위해서는 시리얼 포트가 제대로 인식되는지 확인해야 합니다. 이를 위해 장치관리자에서 USB에 연결된 COM 포트를 확인하고, 아두이노 IDE에서 해당 포트를 선택하는 작업이 필요합니다.
+
+* 실제로 LED가 깜빡이는 모습을 확인하며, 아두이노와 ESP32 모듈의 작동 원리를 이해할 수 있었습니다.
+
