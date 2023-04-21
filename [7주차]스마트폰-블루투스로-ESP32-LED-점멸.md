@@ -4,6 +4,7 @@
 2. 코드 및 설명   
 3. Serial Bluetooth Terminal앱 설치 및 ESP32 연결
 4. 실험 결과   
+5. 후기
 
 ## ESP32 LED 연결
 
