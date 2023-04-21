@@ -57,10 +57,17 @@ https://nodejs.org/ko/download
 
 * 메뉴의 팔렛트 관리에 들어가 node-red-dashboard를 검색하여 설치합니다.
 
-<img src="https://user-images.githubusercontent.com/109423895/233655505-29159b5a-1681-42df-b60b-40e729722009.jpg" width="300">
+<img src="https://user-images.githubusercontent.com/109423895/233660287-ea14399e-36bb-4153-b9fa-cb7fff1779c4.jpg" width="600">
 
-* 팔레트에서 "Dashboard" 카테고리를 선택하고, 사용하려는 UI 노드를 드래그하여 편집창으로 끌어옵니다.
+* 팔레트에서 "Dashboard" 카테고리를 선택하고, slider노드와  gauge노드를 드래그하여 편집창에서 연결합니다.
 
+<img src="https://user-images.githubusercontent.com/109423895/233661516-b7cc27b9-13cf-47fc-b4a1-86171a722975.jpg" width="400">
+
+* 대시보드창에 웹브라우저 버튼을 클릭합니다.
+
+<img src="https://user-images.githubusercontent.com/109423895/233661866-42ef5cf7-c813-432c-9a7e-905dbeacfd96.jpg" width="400">
+
+* slider로 gauge의 값을 바꿀 수 있습니다.
 ## 후기
 
 * Node-RED로 helloworld를 출력하고 대시보드를 사용해본 실습을 통해, Node-RED의 기본 개념과 사용법을 익힐 수 있었습니다. helloworld를 출력하는 과정에서는, Node-RED의 흐름을 이해하고, 흐름을 구성하는 노드의 역할과 사용 방법을 익힐 수 있었습니다.
