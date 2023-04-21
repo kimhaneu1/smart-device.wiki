@@ -65,7 +65,7 @@ https://nodejs.org/ko/download
 
 * 대시보드창에 웹브라우저 버튼을 클릭합니다.
 
-<img src="https://user-images.githubusercontent.com/109423895/233661866-42ef5cf7-c813-432c-9a7e-905dbeacfd96.jpg" width="400">
+<img src="https://user-images.githubusercontent.com/109423895/233669387-92a0883d-ca15-4629-ab55-153d1c3217c8.png" width="400">
 
 * slider로 gauge의 값을 바꿀 수 있습니다.
 ## 후기
