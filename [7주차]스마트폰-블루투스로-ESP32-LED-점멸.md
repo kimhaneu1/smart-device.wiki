@@ -66,3 +66,9 @@ void loop() {
 <img src="https://user-images.githubusercontent.com/109423895/231954700-0a456b65-73fd-4d70-a16e-235aadec0969.jpg" width="300">
 
 <img src="https://user-images.githubusercontent.com/109423895/231954695-e8ca89da-96c9-4c82-985a-d652d1cfd7e6.jpg" width="300">
+
+## 후기
+
+* ESP32 보드에서는 BluetoothSerial 라이브러리를 사용하여 블루투스 모듈과의 통신을 구현할 수 있습니다.
+* 블루투스 연결 과정에서는 ESP32 보드와 스마트폰이 서로 매칭되어야 하며, 이를 위해서는 블루투스 모듈의 이름과 비밀번호를 설정해야 합니다.
+* 블루투스 연결 후에는 Serial Bluetooth Terminal 앱을 사용하여 ESP32 보드와 통신할 수 있으며, 이를 통해 LED 점멸 신호를 제어하는 등 다양한 기능을 구현할 수 있습니다.
