@@ -52,18 +52,38 @@ void initWiFi() {
   }
 }
 ```
-> const char* ssid = "U+Net4D80"; // 현재 연결된 WIFI 이름<br>
-const char* password = "12345678"; // WIFI 비밀번호
+> #include <ThingSpeak.h>
+
+* ThingSpeak 헤더파일을 인클루드하기위한 라이브러리 설치
+
+<img src="https://user-images.githubusercontent.com/109423895/235855931-6252db07-34e8-45e1-abf1-0648b7f31083.jpg" width="400">
+
+***
+
+> const char* ssid = "U+Net4D80";<br>
+const char* password = "12345678";
+
+* 현재 연결된 WIFI이름과 비밀번호 입력
 
 <img src="https://user-images.githubusercontent.com/109423895/235854338-39ff80c0-5b6e-4f1d-86ba-d0dabf31cc62.jpg" width="400">
 
-> unsigned long ch1_ID = 2126234; // Channel ID<br>
-const char* ch1_WriteKey = "FNFQI8CRE3SPD1JM"; // Write API Key
+***
+
+> unsigned long ch1_ID = 2126234;<br>
+const char* ch1_WriteKey = "FNFQI8CRE3SPD1JM";
+
+* Channel ID와 Write API Key 입력
 
 <img src="https://user-images.githubusercontent.com/109423895/235854646-438e48b4-eee8-48d9-947e-39541d852f6a.jpg" width="400">
 
 ## 결과
 
+ESP32연결 -> 아두이노IDE에서 코드 업로드 -> ThingSpeak 차트 확인
+
 <img src="https://user-images.githubusercontent.com/109423895/235855305-5203d5d4-c6e9-414c-a522-35339cbf2525.jpg" width="400">
 
 ## 후기
+
+* ThingSpeak을 사용하기 위해서는 사전에 계정을 생성하고, 해당 계정에 채널을 생성해야 했다.
+* ThingSpeak과 같은 IoT 플랫폼이 어떻게 동작하는지 이해할 수 있었고, ThingSpeak 라이브러리를 이용하여 아두이노와 같은 디바이스에서 쉽게 ThingSpeak 서비스를 사용할 수 있었다.
+* ThingSpeak 웹사이트에서 제공되는 다양한 기능을 이용하여 데이터를 시각화하고, 분석할 수 있었다.
