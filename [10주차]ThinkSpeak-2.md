@@ -82,16 +82,19 @@ void loop() {
 ```
 
 
-## 온도 값 확인
+## 온습도 값 확인
 
 ESP32연결 -> 아두이노IDE에서 코드 업로드 -> ThingSpeak 차트 확인
 
-<img src="https://user-images.githubusercontent.com/109423895/235855305-5203d5d4-c6e9-414c-a522-35339cbf2525.jpg" width="400">
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/a83adb0d-48ee-4bb9-be10-45d1fbd24d01" width="600">
+
+
+
 
 ## 위젯 추가
+Add Widgets -> Gauge, Numeric Display 추가
+
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/96bcfb58-d243-4793-907d-3510707fca91" width="600">
+
 
 ## 후기
-
-* ThingSpeak을 사용하기 위해서는 사전에 계정을 생성하고, 해당 계정에 채널을 생성해야 했다.
-* ThingSpeak과 같은 IoT 플랫폼이 어떻게 동작하는지 이해할 수 있었고, ThingSpeak 라이브러리를 이용하여 아두이노와 같은 디바이스에서 쉽게 ThingSpeak 서비스를 사용할 수 있었다.
-* ThingSpeak 웹사이트에서 제공되는 다양한 기능을 이용하여 데이터를 시각화하고, 분석할 수 있었다.
