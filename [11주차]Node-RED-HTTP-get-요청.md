@@ -42,6 +42,24 @@ text노드는 대시보드를 생성해서 "24.37" 메세지를 출력한다.
 
 <img src="https://github.com/kimhaneu1/smart-device/assets/109423895/1dc86f1b-e783-4f03-ae77-0ea0b499ba2d" width="400">
 
+## 번외-온습도 임의 값 HTTP GET 요청
+
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/993181a0-4548-45ef-84d3-428a5ac6e120" width="400">
+
+function, text, debug 노드를 복사하고 gauge 노드를 추가한 후 temperature만 humidity로 바꾸고 배포
+
+
+***
+
+url창에는  `http://10.30.80.80:1880/update-sensor?temperature=24.37&humidity=30.45` 입력.
+<br> 웹서버에 제공하는 온도, 습도 매개변수를 &를 통해 구분할 수 있음
+
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/deab8246-d5e9-4e2c-abf4-cc7f68f084b6" width="400">
+
+### 대시보드
+
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/fef9d330-f611-4ad9-beb6-a3033754359e" width="300">
+
 ## 후기
 
 * HTTP GET 요청은 웹 서버와의 상호 작용을 가능하게 해주고 매우 간단하고 직관적이었다.
