@@ -14,5 +14,104 @@
 1. 신뢰할 수 없는 네트워크 지원
 1. 보안 활성화
 
+## MQTT 브로커로 온습도 출력
+
+ESP32에 DHT11 연결후 코드 작성
+
+```
+#include <WiFi.h>
+
+#include <EspMQTTClient.h>
+
+#include <DHT.h>
+
+#define DHTTYPE DHT11
+
+DHT dht(13, DHTTYPE);
+
+float temp1,humid1;
+
+char temp[10];
+
+char humid[10];
+
+EspMQTTClient client(
+
+"haneul", // WiFi ID
+
+"00000001", // WiFi PW
+
+"broker.mqtt-dashboard.com", // Host
+
+"MQTT_TestClient", // Client ID
+
+1883// Port
+
+);
+
+void setup()
+
+{
+
+Serial.begin(115200);
+
+dht.begin();
+
+client.enableDebuggingMessages();
+
+client.enableLastWillMessage("TestClient/lastwill", "I am going offline");
+
+}
+
+void onConnectionEstablished(){
+
+}
+
+void loop() {
+
+client.loop();
+
+temp1 = dht.readTemperature();
+
+humid1 = dht.readHumidity();
+
+sprintf(temp, "%.2f" ,dht.readTemperature());
+
+sprintf(humid, "%.2f" ,dht.readHumidity());
+
+Serial.print(F("Humidity : "));
+
+Serial.println(humid1);
+
+Serial.print(F("Temperature : "));
+
+Serial.println(temp1);
+
+client.publish("temp", temp);
+
+client.publish("humid", humid);
+
+delay(5000);
+
+}
+```
+> 와이파이는 휴대용 핫스팟 사용 권장
+<br>
+<br>
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/8bcd8af9-97a6-4825-a500-5aa187ef620e" width="300">
+
+업로드 후 시리얼 모니터 확인
+
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/19ea6f9c-e8b1-48ff-80d8-f7e6e18cf1f4" width="350">
+
+connect후 Qos:2 temp, Qos:1 humid 추가
+
+## 결과
+
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/9445cfde-8525-4dfa-9e95-08c356fc57c8" width="350">
+
+## 후기
+
+
 
 
