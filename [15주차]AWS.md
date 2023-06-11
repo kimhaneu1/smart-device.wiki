@@ -25,8 +25,6 @@ AWS는 다양한 클라우드 기반 서비스를 제공하여 기업과 개발�
 DHT11 -> ESP32 -> pub(MQTT) -> AWS(MQTT broker & client + Node-RED) -> HTTP -> PC or SmartPhone Web Browser
 
 ```
-//https://aws.amazon.com/ko/blogs/compute/building-an-aws-iot-core-device-using-aws-serverless-and-an-esp32/
-
 #include <pgmspace.h>
 #include "secrets.h"
 #include <WiFiClientSecure.h>
@@ -36,7 +34,7 @@ DHT11 -> ESP32 -> pub(MQTT) -> AWS(MQTT broker & client + Node-RED) -> HTTP -> P
 
 #define SECRET
 #define THINGNAME "Mtest"
-// The MQTT topics that this device should publish/subscribe
+// 이 디바이스가 발행/구독해야 하는 MQTT 토픽
 #define AWS_IOT_PUBLISH_TOPIC   "outTopic"
 #define AWS_IOT_SUBSCRIBE_TOPIC "inTopic"
 
@@ -49,65 +47,65 @@ const char AWS_IOT_ENDPOINT[] = "*****************.iot.us-east-2.amazonaws.com";
 
 void connectAWS()
 {
-  // Connect to Wi-Fi
+  // Wi-Fi에 연결
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
-  Serial.println("Connecting to Wi-Fi");
+  Serial.println("Wi-Fi에 연결 중");
 
   while (WiFi.status() != WL_CONNECTED){
     delay(500);
     Serial.print(".");
   }
 
-  // Configure WiFiClientSecure to use the AWS IoT device credentials
+  // AWS IoT 디바이스 자격 증명을 사용하기 위해 WiFiClientSecure 구성
   net.setCACert(AWS_CERT_CA);
   net.setCertificate(AWS_CERT_CRT);
   net.setPrivateKey(AWS_CERT_PRIVATE);
 
-  // Connect to the MQTT broker on the AWS endpoint
+  // AWS 엔드포인트의 MQTT 브로커에 연결
   client.begin(AWS_IOT_ENDPOINT, 8883, net);
 
-  // Create a message handler
+  // 메시지 핸들러 생성
   client.onMessage(messageHandler);
 
-  Serial.print("Connecting to AWS IoT");
+  Serial.print("AWS IoT에 연결 중");
 
-  // Keep trying to connect until successful
+  // 연결이 성공할 때까지 계속 시도
   while (!client.connect(THINGNAME)) {
     Serial.print(".");
     delay(100);
   }
 
   if(!client.connected()){
-    Serial.println("AWS IoT Timeout!");
+    Serial.println("AWS IoT 연결 시간 초과!");
     return;
   }
 
-  // Subscribe to a topic
+  // 토픽 구독
   client.subscribe(AWS_IOT_SUBSCRIBE_TOPIC);
 
-  Serial.println("AWS IoT Connected!");
+  Serial.println("AWS IoT에 연결되었습니다!");
 }
 
 void publishMessage()
 {
-  // Create a JSON document
+  // JSON 문서 생성
   StaticJsonDocument<200> doc;
   doc["time"] = millis();
   doc["sensor_a0"] = analogRead(0);
   char jsonBuffer[512];
-  serializeJson(doc, jsonBuffer); // Convert JSON document to string
+  serializeJson(doc, jsonBuffer); // JSON 문서를 문자열로 변환
 
-  // Publish the message to the specified topic
+  // 지정된 토픽에 메시지 발행
   client.publish(AWS_IOT_PUBLISH_TOPIC, jsonBuffer);
 }
 
 void messageHandler(String &topic, String &payload) {
-  Serial.println("incoming: " + topic + " - " + payload);
+  Serial.println("수신 메시지: " + topic + " - " + payload);
 
-  // Handle the received message here
-  // You can parse the payload JSON and perform actions based on the data
+  // 수신한 메시지 처리
+  // 페이로드 JSON을 파싱하고 데이터에 따라 작업을 수행할 수 있습니다.
 }
 
 void setup() {
@@ -120,6 +118,7 @@ void loop() {
   client.loop();
   delay(1000);
 }
+
 
 ```
 
