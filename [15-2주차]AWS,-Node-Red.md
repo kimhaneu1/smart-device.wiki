@@ -153,8 +153,11 @@ static const char AWS_CERT_PRIVATE[] PROGMEM = R"KEY(
 
 7. 시리얼 모니터 확인
 
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/c6b171e8-7115-4faf-9d34-f9079cba0023" width="800">
 
-
-
+> 어떤 오류로 인해 연결이 되지 않음.
 
 ## 후기
+
+- AWS와 접속이 안되는 이유를 찾아보려고 WIFI, topic이름, 엔드포인트 등 여러가지 문제를 고쳐봤지만 끝내 연결이 안돼서 아쉬움.
+- AWS의 사물, 정책 등 클라우드 플랫폼 사용법을 어느정도 알게 되었음.
