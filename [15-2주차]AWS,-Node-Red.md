@@ -9,9 +9,16 @@
 
 - AWS와 Node-RED는 함께 사용되어 AWS의 다양한 서비스와 통합하고, 워크플로우 기반의 개발을 통해 효율적이고 유연한 클라우드 기반 애플리케이션을 구축할 수 있습니다. AWS에서는 Node-RED를 호스팅하고 실행할 수 있는 다양한 옵션을 제공하여 개발자들이 AWS 환경에서 손쉽게 Node-RED를 활용할 수 있도록 지원하고 있습니다.
 
-## AWS와 Node-Red 연결
+# 실습 순서
 
-### 실습 순서
+1. AWS와 ESP32 연결
+1. AWS와 MQTT 연결
+1. ESP32 온습도 값 AWS로 출력
+1. AWS와 Node-Red 연결
+
+## 1. AWS와 ESP32 연결
+
+### 순서
 
 1. [AWS](https://portal.aws.amazon.com/billing/signup?refid=em_127222&redirect_url=https%3A%2F%2Faws.amazon.com%2Fregistration-confirmation&language=ko_kr#/start/email) 계정 생성 -> AWS IoT -> 모든 디바이스 -> 사물 생성
 2. 인증키 다운로드
@@ -157,7 +164,140 @@ static const char AWS_CERT_PRIVATE[] PROGMEM = R"KEY(
 
 > 어떤 오류로 인해 연결이 되지 않음.
 
+## 해결 방법
+
+secrets.h파일에 #define THINGNAME ""에서 ""사이에 사물이름을 적어야 함.<br>
++wifi도 5g에서 LTE핫스팟으로 바꿈
+
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/a1198a63-0c02-4f31-a2c9-435187429df5" width="600">
+
+## 2. AWS와 MQTT 연결
+
+<img src="https://github.com/kimhaneu1/smart-device/assets/109423895/d0b5f3ea-e6ff-43c8-8255-4dc28f5ce686" width="400">
+
+## 3. ESP32 온습도 값 AWS로 출력
+
+### 코드 입력
+```
+#include "secrets.h"
+#include <WiFiClientSecure.h>
+#include <MQTTClient.h>
+#include <ArduinoJson.h>
+#include <Adafruit_Sensor.h>
+#include <DHT.h>
+#include <WiFi.h>
+
+// AWS IoT 설정
+#define AWS_IOT_PUBLISH_TOPIC   "esp32/pub"
+#define AWS_IOT_SUBSCRIBE_TOPIC "esp32/sub"
+
+// DHT11 센서 설정
+#define DHT_PIN 13       // DHT11 데이터 핀
+#define DHT_TYPE DHT11  // DHT11 센서
+
+WiFiClientSecure net = WiFiClientSecure();
+MQTTClient client = MQTTClient(256);
+
+DHT dht(DHT_PIN, DHT_TYPE);
+
+void connectAWS()
+{
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  Serial.println("Connecting to Wi-Fi");
+
+  while (WiFi.status() != WL_CONNECTED){
+    delay(500);
+    Serial.print(".");
+  }
+
+  // Configure WiFiClientSecure to use the AWS IoT device credentials
+  net.setCACert(AWS_CERT_CA);
+  net.setCertificate(AWS_CERT_CRT);
+  net.setPrivateKey(AWS_CERT_PRIVATE);
+
+  // Connect to the MQTT broker on the AWS endpoint we defined earlier
+  client.begin(AWS_IOT_ENDPOINT, 8883, net);
+
+  // Create a message handler
+  client.onMessage(messageHandler);
+
+  Serial.print("Connecting to AWS IoT");
+
+  while (!client.connect(THINGNAME)) {
+    Serial.print(".");
+    delay(100);
+  }
+
+  if(!client.connected()){
+    Serial.println("AWS IoT Timeout!");
+    return;
+  }
+
+  // Subscribe to a topic
+  client.subscribe(AWS_IOT_SUBSCRIBE_TOPIC);
+
+  Serial.println("AWS IoT Connected!");
+}
+
+void publishMessage(float temperature, float humidity)
+{
+  StaticJsonDocument<200> doc;
+  doc["temperature"] = temperature;
+  doc["humidity"] = humidity;
+  char jsonBuffer[512];
+  serializeJson(doc, jsonBuffer);
+
+  client.publish(AWS_IOT_PUBLISH_TOPIC, jsonBuffer);
+}
+
+void messageHandler(String &topic, String &payload) {
+  Serial.println("incoming: " + topic + " - " + payload);
+}
+
+void setup() {
+  Serial.begin(9600);
+  connectAWS();
+  dht.begin();
+}
+
+void loop() {
+  // 온습도 데이터 읽기
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+  Serial.println(temperature);
+  Serial.println(humidity);
+  // 유효한 값인지 확인
+  // if (isnan(temperature) || isnan(humidity)) {
+  //   Serial.println("Failed to read from DHT sensor!");
+  //   return;
+  // }
+
+  // 온습도 데이터를 AWS IoT에 전송
+  publishMessage(temperature, humidity);
+
+  // AWS IoT 클라이언트 루프
+  client.loop();
+
+  delay(1000);
+}
+```
+
+### 시리얼 모니터 확인
+
+<img width="300" alt="스크린샷 2023-06-23 141422" src="https://github.com/kimhaneu1/smart-device/assets/109423895/c2d4c56c-8625-434f-bada-bd20e1dfe3e0">
+
+### AWS-MQTT 테스트 클라이언트 확인
+<img width="400" src="https://github.com/kimhaneu1/smart-device/assets/109423895/7a958f07-6cc6-45e4-b788-7526e645e73a">
+
+
+## AWS와 Node-Red 연결
+
+
+
 ## 후기
 
 - AWS와 접속이 안되는 이유를 찾아보려고 WIFI, topic이름, 엔드포인트 등 여러가지 문제를 고쳐봤지만 끝내 연결이 안돼서 아쉬움.
+> ㄴ6/23 #define THINGNAME "" 에 사물이름을 적고 연결한 wifi를 5g에서 LTE핫스팟으로 변경하였더니 연결됨!
 - AWS의 사물, 정책 등 클라우드 플랫폼 사용법을 어느정도 알게 되었음.
